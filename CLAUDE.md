@@ -381,7 +381,8 @@ read.
 ## Testing
 
 ```bash
-uv run pytest -q
+uv run pytest -q                 # the full suite, before a PR
+uv run pytest -q -m "not slow"   # quick core while developing (slow tests are @pytest.mark.slow)
 ```
 
 All tests use synthetic fixtures and `FakeMail`. No test touches a real
