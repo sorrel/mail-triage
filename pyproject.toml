@@ -21,6 +21,7 @@ packages = ["src/mail_triage"]
 "src/mail_triage/web/static" = "mail_triage/web/static"
 
 [tool.pytest.ini_options]
+markers = ['slow: takes a second or more; the quick core run (pytest -m "not slow") leaves it out']
 pythonpath = ["src", "."]
 
 [dependency-groups]
