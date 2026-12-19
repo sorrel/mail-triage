@@ -16,6 +16,7 @@ import click
 from mail_triage.envelope import SnapshotError
 
 from mail_triage.layout import display_width, pad
+from mail_triage.spacing import spaced_output
 
 # Total columns a help line may occupy. The command name is padded to a common
 # width and the summary gets whatever is left, so the descriptions line up
@@ -56,6 +57,11 @@ def _grouped(names: list[str]) -> list[tuple[str, list[str]]]:
 
 class ColouredGroup(click.Group):
     """A Click group whose help is grouped by task and coloured."""
+
+    def main(self, *args, **kwargs):
+        """Run the command with a blank line before and after its output (see spacing.py)."""
+        with spaced_output():
+            return super().main(*args, **kwargs)
 
     def invoke(self, ctx: click.Context):
         """Report an unco-operative snapshot as an error, not a traceback.
